@@ -1,6 +1,5 @@
-from models import SensorReading
-from validators import validate_reading
-
+from .models import SensorReading
+from .validators import validate_reading
 
 def process_reading(reading: SensorReading) -> dict:
     if not validate_reading(reading):

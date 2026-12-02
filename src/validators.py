@@ -1,4 +1,4 @@
-from models import SensorReading
+from .models import SensorReading
 
 
 def validate_reading(reading: SensorReading) -> bool:

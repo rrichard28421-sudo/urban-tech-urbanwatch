@@ -1,4 +1,5 @@
-def deduplicar(itens):
+def deduplicar(itens: list) -> list:
+    """Remove itens duplicados, preservando a ordem."""
     resultado = []
 
     for item in itens:

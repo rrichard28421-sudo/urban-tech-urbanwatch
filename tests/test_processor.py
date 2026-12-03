@@ -16,3 +16,15 @@ def test_process_reading_valid():
 
     assert result["status"] == "valid"
     assert result["sensor_id"] == "sensor-001"
+def test_process_reading_invalid():
+    reading = SensorReading(
+        sensor_id="sensor-002",
+        zone="norte",
+        value=-1,
+        timestamp=datetime.now()
+    )
+
+    result = process_reading(reading)
+
+    assert result["status"] == "invalid"
+    assert result["sensor_id"] == "sensor-002"

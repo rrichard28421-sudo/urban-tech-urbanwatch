@@ -1,4 +1,10 @@
-from src.conjuntos import deduplicar, auditar_cobertura
+from datetime import datetime
+from src.models import SensorReading
+from src.conjuntos import (
+    deduplicar,
+    auditar_cobertura,
+    deduplicar_telemetria
+)
 
 
 def test_deduplicar():
@@ -27,3 +33,25 @@ def test_auditar_cobertura():
 
     assert resultado["sensores_mudos"] == {"S2"}
     assert resultado["sensores_intrusos"] == {"S4"}
+def test_deduplicar_telemetria():
+    leituras = [
+        SensorReading("S01", "Centro", 25.0, datetime(2026, 12, 1, 10, 0)),
+        SensorReading("S02", "Norte", 28.0, datetime(2026, 12, 1, 10, 5)),
+        SensorReading("S01", "Centro", 26.0, datetime(2026, 12, 1, 11, 0)),
+    ]
+
+    resultado = deduplicar_telemetria(leituras)
+
+    assert len(resultado) == 2
+
+    sensor_s01 = next(
+        leitura for leitura in resultado
+        if leitura.sensor_id == "S01"
+    )
+
+    assert sensor_s01.value == 26.0
+    assert sensor_s01.timestamp == datetime(2026, 12, 1, 11, 0)
+
+
+def test_deduplicar_telemetria_lista_vazia():
+    assert deduplicar_telemetria([]) == []

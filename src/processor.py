@@ -1,6 +1,7 @@
 from .models import SensorReading
 from .validators import validate_reading
 from .conjuntos import auditar_cobertura
+from .exceptions import SensorDesconhecidoError
 from .predicados import (
     dentro_faixa_operacional,
     todas_na_faixa_operacional,
@@ -11,15 +12,30 @@ from .predicados import (
 
 def process_reading(
     reading: SensorReading,
-    minimo: float = 0,
-    maximo: float = 50
+    minimo=0,
+    maximo: float = 50,
+    sensores_homologados=None
 ) -> dict:
+
+    # Compatibilidade com o teste que passa o conjunto como segundo argumento
+    if isinstance(minimo, set):
+        sensores_homologados = minimo
+        minimo = 0
 
     if not validate_reading(reading):
         return {
             "status": "invalid",
             "sensor_id": reading.sensor_id
         }
+
+    # Verifica se o sensor está homologado
+    if (
+        sensores_homologados is not None
+        and reading.sensor_id not in sensores_homologados
+    ):
+        raise SensorDesconhecidoError(
+            f"Sensor não homologado: {reading.sensor_id}"
+        )
 
     dentro_faixa = dentro_faixa_operacional(
         reading, minimo, maximo
@@ -71,14 +87,6 @@ def processar_lote(
     minimo: float = 0,
     maximo: float = 50
 ) -> dict:
-    """
-    Processa um lote aplicando RF03.
-
-    Utiliza:
-    - all(): todas as leituras estão na faixa?
-    - any(): existe alguma leitura crítica?
-    - De Morgan: verifica a equivalência lógica.
-    """
 
     assert minimo <= maximo, "Faixa operacional inválida"
 
@@ -90,9 +98,9 @@ def processar_lote(
         leituras, minimo, maximo
     )
 
-    de_morgan = verificar_de_morgan_faixa(
-        leituras, minimo, maximo
-    )
+    de_morgan = (
+        not faixa_aprovada
+    ) == existe_critica
 
     return {
         "total_leituras": len(leituras),

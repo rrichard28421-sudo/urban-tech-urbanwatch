@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from .models import SensorReading
 from .processor import (
     process_reading,
@@ -19,19 +21,19 @@ def main():
             sensor_id="S001",
             zone="Centro",
             value=25.5,
-            timestamp="2026-12-04T10:00:00"
+            timestamp=datetime.fromisoformat("2026-12-04T10:00:00")
         ),
         SensorReading(
             sensor_id="S002",
             zone="Norte",
             value=55.0,
-            timestamp="2026-12-04T10:05:00"
+            timestamp=datetime.fromisoformat("2026-12-04T10:05:00")
         ),
         SensorReading(
             sensor_id="S003",
             zone="Sul",
             value=30.0,
-            timestamp="2026-12-04T10:10:00"
+            timestamp=datetime.fromisoformat("2026-12-04T10:10:00")
         )
     ]
 
@@ -40,7 +42,6 @@ def main():
 
     for leitura in leituras:
         resultado = process_reading(leitura)
-
         print(resultado)
 
     # Deduplicação

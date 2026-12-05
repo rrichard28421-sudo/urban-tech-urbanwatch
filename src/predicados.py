@@ -9,11 +9,13 @@ def leitura_valida(reading: SensorReading) -> bool:
 
 def todas_validas(readings: list[SensorReading]) -> bool:
     """Verifica se todas as leituras são válidas."""
+    assert isinstance(readings, list), "As leituras devem estar em uma lista."
     return all(leitura_valida(r) for r in readings)
 
 
 def existe_invalida(readings: list[SensorReading]) -> bool:
     """Verifica se existe pelo menos uma leitura inválida."""
+    assert isinstance(readings, list), "As leituras devem estar em uma lista."
     return any(not leitura_valida(r) for r in readings)
 
 
@@ -23,6 +25,7 @@ def dentro_faixa_operacional(
     maximo: float
 ) -> bool:
     """Verifica se a leitura está dentro da faixa operacional."""
+    assert isinstance(reading, SensorReading), "Leitura inválida."
     assert minimo <= maximo, "Faixa operacional inválida"
     return minimo <= reading.value <= maximo
 
@@ -33,6 +36,7 @@ def todas_na_faixa_operacional(
     maximo: float
 ) -> bool:
     """Verifica se todas as leituras estão na faixa operacional."""
+    assert isinstance(readings, list), "As leituras devem estar em uma lista."
     assert minimo <= maximo, "Faixa operacional inválida"
 
     return all(
@@ -47,6 +51,7 @@ def existe_leitura_critica(
     maximo: float
 ) -> bool:
     """Verifica se existe alguma leitura fora da faixa."""
+    assert isinstance(readings, list), "As leituras devem estar em uma lista."
     assert minimo <= maximo, "Faixa operacional inválida"
 
     return any(

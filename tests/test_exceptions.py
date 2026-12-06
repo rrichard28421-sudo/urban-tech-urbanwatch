@@ -28,3 +28,4 @@ def test_payload_corrompido_error_pode_ser_lancada():
 def test_sensor_desconhecido_error_pode_ser_lancada():
     with pytest.raises(SensorDesconhecidoError):
         raise SensorDesconhecidoError("Sensor desconhecido.")
+    

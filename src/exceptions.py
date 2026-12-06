@@ -1,8 +1,9 @@
-class PayloadCorrompidoError(Exception):
-    """Erro para payload com estrutura ou dados inválidos."""
-    pass
+from .models import (
+    PayloadCorrompidoError,
+    SensorDesconhecidoError,
+)
 
-
-class SensorDesconhecidoError(Exception):
-    """Erro para sensor não cadastrado ou não homologado."""
-    pass
+__all__ = [
+    "PayloadCorrompidoError",
+    "SensorDesconhecidoError",
+]

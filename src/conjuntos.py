@@ -1,8 +1,9 @@
-from .models import SensorReading
+from .models import LeituraSensor, validate_reading
 
 
 def deduplicar(items: list) -> list:
     """Remove itens duplicados, preservando a ordem."""
+
     resultado = []
 
     for item in items:
@@ -25,8 +26,8 @@ def auditar_cobertura(homologados: set, reportados: set) -> dict:
 
 
 def deduplicar_telemetria(
-    leituras: list[SensorReading]
-) -> list[SensorReading]:
+    leituras: list[LeituraSensor]
+) -> list[LeituraSensor]:
     """
     Mantém a leitura mais recente de cada sensor.
     Complexidade temporal: O(N).
@@ -35,6 +36,9 @@ def deduplicar_telemetria(
     sensores = {}
 
     for leitura in leituras:
+        if not validate_reading(leitura):
+            continue
+
         sensor_id = leitura.sensor_id
 
         if (
